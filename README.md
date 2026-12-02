@@ -22,3 +22,9 @@
 
 ## License
 MIT
+## Windows 一键使用
+
+1. 安装 Python 3.9+（https://www.python.org/downloads/ ，务必勾选 Add python.exe to PATH）
+2. 下载本仓库，双击 run.bat
+3. 粘贴网址回车，首次运行会自动安装依赖
+4. 也可以命令行运行：python extract.py "https://example.com"
