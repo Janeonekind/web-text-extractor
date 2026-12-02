@@ -73,7 +73,8 @@ def extract_x(url: str) -> str:
 def extract_web(url: str) -> str:
     r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
     r.raise_for_status()
-    html = r.text
+    # 传 bytes 让 trafilatura 自己判断编码，避免中文页面乱码
+    html = r.content
 
     text = trafilatura.extract(
         html,
@@ -92,6 +93,11 @@ def extract_web(url: str) -> str:
     return (text or "").strip()
 
 def main():
+    # Windows 控制台默认 GBK，直接打印中文正文会崩溃
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+            
     if len(sys.argv) < 2:
         print('用法: python extract.py "<URL>"', file=sys.stderr)
         sys.exit(1)
